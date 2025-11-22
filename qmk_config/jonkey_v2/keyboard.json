@@ -2,18 +2,18 @@
     "manufacturer": "AtomicJon",
     "keyboard_name": "atomicjon/jonkey_v2",
     "maintainer": "AtomicJon",
-    "development_board": "promicro",
+    "development_board": "elite_c",
     "diode_direction": "COL2ROW",
     "url": "https://github.com/AtomicJon/jonkey",
     "features": {
-        "bootmagic": true,
+        "bootmagic": false,
         "command": false,
-        "console": true,
+        "console": false,
         "extrakey": true,
-        "mousekey": true,
         "nkro": true,
         "oled": true,
-        "encoder": true
+        "encoder": true,
+        "wpm": true
     },
     "matrix_pins": {
         "cols": ["B2", "B3", "B1", "F7", "F6", "F5", "F4", "B4"],

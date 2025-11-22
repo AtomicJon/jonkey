@@ -15,7 +15,9 @@
 
 // Screen0.96
 #ifdef OLED_ENABLE
-# define OLED_DISPLAY_12 64
+#define OLED_FONT_H "keyboards/atomicjon/jonkey_v2/keymaps/default/font.c"
+#define OLED_DISPLAY_128X64
+#define OLED_TIMEOUT 300000
 #endif
 
 // Encoder
