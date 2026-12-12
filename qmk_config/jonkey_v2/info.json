@@ -2,7 +2,6 @@
     "manufacturer": "AtomicJon",
     "keyboard_name": "atomicjon/jonkey_v2",
     "maintainer": "AtomicJon",
-    "development_board": "elite_c",
     "diode_direction": "COL2ROW",
     "url": "https://github.com/AtomicJon/jonkey",
     "features": {
@@ -13,7 +12,8 @@
         "nkro": true,
         "oled": true,
         "encoder": true,
-        "wpm": true
+        "wpm": true,
+        "pointing_device": true
     },
     "matrix_pins": {
         "cols": ["B2", "B3", "B1", "F7", "F6", "F5", "F4", "B4"],

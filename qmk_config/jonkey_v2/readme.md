@@ -8,19 +8,31 @@
 * Hardware Supported: Custom PCB - see the [jonkey](https://github.com/AtomicJon/jonkey) for PCB files
 * Hardware Availability: DIY - see above
 
-Before making, ensure the correct target board is configured in [`keyboard.json`](./keyboard.json)
-E.g. For pro micro:
-```json
-"development_board": "promicro",
-```
+This keyboard has a variant per controller - pick the one matching the board you are using:
+
+* `promicro` - Pro Micro (caterina bootloader, flashed with avrdude)
+* `elite_c` - Elite-C (atmel-dfu bootloader, flashed with dfu-programmer)
 
 Make example for this keyboard (after setting up your build environment):
 
-    make atomicjon/jonkey_v2:default
+    make atomicjon/jonkey_v2/promicro:default
+    make atomicjon/jonkey_v2/elite_c:default
 
-Flashing example for this keyboard:
+## Flashing
 
-    make atomicjon/jonkey_v2:default:flash
+Handedness is stored in each half's EEPROM (`EE_HANDS`), so flash each half on its own with the matching split target. This only needs doing once per half - after that a plain `:flash` keeps the stored side.
+
+Pro Micro:
+
+    make atomicjon/jonkey_v2/promicro:default:avrdude-split-left
+    make atomicjon/jonkey_v2/promicro:default:avrdude-split-right
+
+Elite-C:
+
+    make atomicjon/jonkey_v2/elite_c:default:dfu-split-left
+    make atomicjon/jonkey_v2/elite_c:default:dfu-split-right
+
+The same targets work through Docker, e.g. `./util/docker_build.sh atomicjon/jonkey_v2/elite_c:default:dfu-split-left`.
 
 See the [build environment setup](https://docs.qmk.fm/#/getting_started_build_tools) and the [make instructions](https://docs.qmk.fm/#/getting_started_make_guide) for more information. Brand new to QMK? Start with our [Complete Newbs Guide](https://docs.qmk.fm/#/newbs).
 
